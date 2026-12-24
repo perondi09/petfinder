@@ -81,6 +81,10 @@ export class Validator {
     return value;
   }
 
+  id(field: string): number {
+    return this.int(field, { min: 1, max: 2_147_483_647 });
+  }
+
   url(field: string): string {
     const value = this.string(field, { max: 2048 });
     const isHttpUrl = /^https?:\/\//i.test(value) && URL.canParse(value);
