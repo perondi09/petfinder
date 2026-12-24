@@ -11,10 +11,11 @@ const publicUserFields = {
   id: true,
   name: true,
   email: true,
+  role: true,
   createdAt: true,
 } as const;
 
-export async function register({ name, email, password }: RegisterInput) {
+export async function register({ name, email, password, role }: RegisterInput) {
   const existing = await prisma.user.findUnique({ where: { email } });
 
   if (existing) {
@@ -24,7 +25,7 @@ export async function register({ name, email, password }: RegisterInput) {
   const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
 
   return prisma.user.create({
-    data: { name, email, passwordHash },
+    data: { name, email, passwordHash, role },
     select: publicUserFields,
   });
 }
@@ -49,7 +50,7 @@ export async function login({ email, password }: LoginInput) {
 
   return {
     token,
-    user: { id: user.id, name: user.name, email: user.email },
+    user: { id: user.id, name: user.name, email: user.email, role: user.role },
   };
 }
 
