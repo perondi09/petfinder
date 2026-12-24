@@ -1,0 +1,37 @@
+:root {
+  --primary: #c2410c;
+  --text: #292524;
+  --background: #fafaf9;
+  --border: #e7e5e4;
+  --error: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+
+.header {
+  padding: 16px 24px;
+  color: var(--primary);
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.container {
+  display: grid;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.error {
+  color: var(--error);
+}
