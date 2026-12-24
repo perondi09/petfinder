@@ -13,3 +13,12 @@ export interface Pet {
   status: PetStatus;
   shelter: { id: number; name: string };
 }
+
+export type Role = 'ADOPTER' | 'SHELTER';
+
+export interface User {
+  id: number;
+  name: string;
+  email: string;
+  role: Role;
+}
