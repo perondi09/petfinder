@@ -1,21 +1,14 @@
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import AuthPage from './AuthPage';
-import type { Pet, User } from './types';
+import GalleryPage from './GalleryPage';
+import type { User } from './types';
 
 type Page = 'gallery' | 'auth';
 
 export default function App() {
   const [page, setPage] = useState<Page>('gallery');
   const [user, setUser] = useState<User | null>(null);
-  const [pets, setPets] = useState<Pet[]>([]);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    api<Pet[]>('/pets')
-      .then(setPets)
-      .catch((err: Error) => setError(err.message));
-  }, []);
 
   useEffect(() => {
     if (localStorage.getItem('token')) {
@@ -61,20 +54,7 @@ export default function App() {
 
       <main className="container">
         {page === 'auth' && <AuthPage onLogin={handleLogin} />}
-
-        {page === 'gallery' && (
-          <>
-            <h2>Encontre seu novo amigo</h2>
-
-            {error && <p className="error">{error}</p>}
-
-            <ul>
-              {pets.map((pet) => (
-                <li key={pet.id}>{pet.name}</li>
-              ))}
-            </ul>
-          </>
-        )}
+        {page === 'gallery' && <GalleryPage />}
       </main>
     </>
   );
