@@ -7,13 +7,55 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Role {
+  ADOPTER
+  SHELTER
+}
+
 model User {
   id           Int      @id @default(autoincrement())
   name         String
   email        String   @unique
   passwordHash String   @map("password_hash")
+  role         Role     @default(ADOPTER)
+  pets         Pet[]
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
 
   @@map("users")
+}
+
+enum Species {
+  DOG
+  CAT
+}
+
+enum PetSize {
+  SMALL
+  MEDIUM
+  LARGE
+}
+
+enum PetStatus {
+  AVAILABLE
+  IN_PROCESS
+  ADOPTED
+}
+
+model Pet {
+  id          Int       @id @default(autoincrement())
+  name        String
+  species     Species
+  ageMonths   Int       @map("age_months")
+  size        PetSize
+  description String
+  photoUrl    String?   @map("photo_url")
+  status      PetStatus @default(AVAILABLE)
+  shelterId   Int       @map("shelter_id")
+  shelter     User      @relation(fields: [shelterId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@index([species, size, status])
+  @@map("pets")
 }
