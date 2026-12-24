@@ -57,5 +57,6 @@ model Pet {
   updatedAt   DateTime  @updatedAt @map("updated_at")
 
   @@index([species, size, status])
+  @@index([shelterId])
   @@map("pets")
 }
