@@ -18,10 +18,24 @@ body {
 }
 
 .header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   padding: 16px 24px;
-  color: var(--primary);
   background: white;
   border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  color: var(--primary);
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .container {
@@ -34,4 +48,40 @@ body {
 
 .error {
   color: var(--error);
+}
+
+button,
+input,
+select {
+  padding: 10px 14px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+button {
+  color: white;
+  background: var(--primary);
+  border-color: var(--primary);
+  cursor: pointer;
+}
+
+.link {
+  padding: 0;
+  color: var(--primary);
+  background: none;
+  border: none;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.form label {
+  display: grid;
+  gap: 4px;
 }
