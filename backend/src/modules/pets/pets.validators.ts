@@ -2,7 +2,6 @@ import { PetSize, PetStatus, Species } from '../../generated/prisma/enums.js';
 import { Validator } from '../../shared/validation/validator.js';
 
 const MAX_AGE_MONTHS = 400;
-const MAX_INT = 2_147_483_647;
 
 export interface PetInput {
   name: string;
@@ -69,7 +68,7 @@ export function validatePetFilters(query: unknown): PetFilters {
 
 export function validatePetId(params: unknown): number {
   const v = new Validator(params);
-  const id = v.int('id', { min: 1, max: MAX_INT });
+  const id = v.id('id');
 
   v.validate();
 
