@@ -15,11 +15,8 @@ export interface PetInput {
 export interface PetFilters {
   species?: Species;
   size?: PetSize;
-  status?: PetStatus;
   minAge: number;
   maxAge: number;
-  page: number;
-  limit: number;
 }
 
 export function validatePet(body: unknown): PetInput {
@@ -53,13 +50,10 @@ export function validatePetFilters(query: unknown): PetFilters {
   const filters: PetFilters = {
     minAge: v.has('minAge') ? v.int('minAge', age) : 0,
     maxAge: v.has('maxAge') ? v.int('maxAge', age) : MAX_AGE_MONTHS,
-    page: v.has('page') ? v.int('page', { min: 1, max: 10_000 }) : 1,
-    limit: v.has('limit') ? v.int('limit', { min: 1, max: 50 }) : 12,
   };
 
   if (v.has('species')) filters.species = v.enumValue('species', Species);
   if (v.has('size')) filters.size = v.enumValue('size', PetSize);
-  if (v.has('status')) filters.status = v.enumValue('status', PetStatus);
 
   v.validate();
 

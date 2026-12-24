@@ -10,8 +10,8 @@ import {
 
 export async function list(req: Request, res: Response) {
   const filters = validatePetFilters(req.query);
-  const result = await petsService.list(filters);
-  res.status(200).json(result);
+  const pets = await petsService.list(filters);
+  res.status(200).json(pets);
 }
 
 export async function show(req: Request, res: Response) {

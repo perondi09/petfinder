@@ -5,21 +5,12 @@ import type { PetFilters, PetInput } from './pets.validators.js';
 
 const withShelter = { shelter: { select: { id: true, name: true } } } as const;
 
-export async function list({ minAge, maxAge, page, limit, ...exactFilters }: PetFilters) {
-  const where = { ...exactFilters, ageMonths: { gte: minAge, lte: maxAge } };
-
-  const [pets, total] = await Promise.all([
-    prisma.pet.findMany({
-      where,
-      include: withShelter,
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-      skip: (page - 1) * limit,
-      take: limit,
-    }),
-    prisma.pet.count({ where }),
-  ]);
-
-  return { pets, page, limit, total };
+export function list({ minAge, maxAge, ...exactFilters }: PetFilters) {
+  return prisma.pet.findMany({
+    where: { ...exactFilters, ageMonths: { gte: minAge, lte: maxAge } },
+    include: withShelter,
+    orderBy: { createdAt: 'desc' },
+  });
 }
 
 export async function getById(id: number) {
@@ -43,19 +34,7 @@ export async function update(id: number, shelterId: number, data: PetInput) {
 
 export async function updateStatus(id: number, shelterId: number, status: PetStatus) {
   await ensureOwnership(id, shelterId);
-
-  return prisma.$transaction(async (tx) => {
-    const pet = await tx.pet.update({ where: { id }, data: { status }, include: withShelter });
-
-    if (status === 'ADOPTED') {
-      await tx.adoptionRequest.updateMany({
-        where: { petId: id, status: 'PENDING' },
-        data: { status: 'REJECTED' },
-      });
-    }
-
-    return pet;
-  });
+  return prisma.pet.update({ where: { id }, data: { status }, include: withShelter });
 }
 
 export async function remove(id: number, shelterId: number) {

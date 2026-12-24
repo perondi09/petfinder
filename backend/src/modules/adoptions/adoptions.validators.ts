@@ -1,10 +1,6 @@
-import { AdoptionStatus } from '../../generated/prisma/enums.js';
 import { Validator } from '../../shared/validation/validator.js';
 
-const AdoptionDecision = {
-  APPROVED: AdoptionStatus.APPROVED,
-  REJECTED: AdoptionStatus.REJECTED,
-} as const;
+const AdoptionDecision = { APPROVED: 'APPROVED', REJECTED: 'REJECTED' } as const;
 
 export type AdoptionDecision = keyof typeof AdoptionDecision;
 
@@ -14,17 +10,11 @@ export interface AdoptionInput {
   motivation: string;
 }
 
-export interface AdoptionFilters {
-  status?: AdoptionStatus;
-  page: number;
-  limit: number;
-}
-
 export function validateAdoption(body: unknown): AdoptionInput {
   const v = new Validator(body);
 
   const petId = v.id('petId');
-  const phone = v.phone('phone');
+  const phone = v.string('phone', { min: 10, max: 20 });
   const motivation = v.string('motivation', { min: 20, max: 1000 });
 
   v.validate();
@@ -39,21 +29,6 @@ export function validateAdoptionDecision(body: unknown): AdoptionDecision {
   v.validate();
 
   return status;
-}
-
-export function validateAdoptionFilters(query: unknown): AdoptionFilters {
-  const v = new Validator(query);
-
-  const filters: AdoptionFilters = {
-    page: v.has('page') ? v.int('page', { min: 1, max: 10_000 }) : 1,
-    limit: v.has('limit') ? v.int('limit', { min: 1, max: 50 }) : 12,
-  };
-
-  if (v.has('status')) filters.status = v.enumValue('status', AdoptionStatus);
-
-  v.validate();
-
-  return filters;
 }
 
 export function validateAdoptionId(params: unknown): number {

@@ -4,7 +4,6 @@ import * as adoptionsService from './adoptions.service.js';
 import {
   validateAdoption,
   validateAdoptionDecision,
-  validateAdoptionFilters,
   validateAdoptionId,
 } from './adoptions.validators.js';
 
@@ -15,9 +14,8 @@ export async function create(req: Request, res: Response) {
 }
 
 export async function list(req: Request, res: Response) {
-  const filters = validateAdoptionFilters(req.query);
-  const result = await adoptionsService.list(getUserId(req), filters);
-  res.status(200).json(result);
+  const adoptions = await adoptionsService.list(getUserId(req));
+  res.status(200).json(adoptions);
 }
 
 export async function decide(req: Request, res: Response) {
