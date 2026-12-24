@@ -28,6 +28,7 @@ model User {
 enum Species {
   DOG
   CAT
+  OTHER
 }
 
 enum PetSize {
