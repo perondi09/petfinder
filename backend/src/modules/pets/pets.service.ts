@@ -43,7 +43,19 @@ export async function update(id: number, shelterId: number, data: PetInput) {
 
 export async function updateStatus(id: number, shelterId: number, status: PetStatus) {
   await ensureOwnership(id, shelterId);
-  return prisma.pet.update({ where: { id }, data: { status }, include: withShelter });
+
+  return prisma.$transaction(async (tx) => {
+    const pet = await tx.pet.update({ where: { id }, data: { status }, include: withShelter });
+
+    if (status === 'ADOPTED') {
+      await tx.adoptionRequest.updateMany({
+        where: { petId: id, status: 'PENDING' },
+        data: { status: 'REJECTED' },
+      });
+    }
+
+    return pet;
+  });
 }
 
 export async function remove(id: number, shelterId: number) {
