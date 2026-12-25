@@ -1,7 +1,6 @@
 import app from './app.js';
+import { env } from './config/env.js';
 
-const PORTA = 3000;
-
-app.listen(PORTA, () => {
-    console.log('Servidor rodando na porta ' + PORTA);
+app.listen(env.PORT, () => {
+  console.log(`Servidor rodando na porta ${env.PORT}`);
 });

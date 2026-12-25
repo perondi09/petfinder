@@ -2,3 +2,10 @@ node_modules
 dist
 .env
 backend/src/generated
+
+# Bruno e testes de API (ficam só na máquina)
+bruno/
+*.bru
+bruno.json
+opencollection.yml
+collections/

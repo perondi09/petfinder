@@ -1,0 +1,184 @@
+:root {
+  --primary: #c2410c;
+  --text: #292524;
+  --background: #fafaf9;
+  --border: #e7e5e4;
+  --error: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  color: var(--primary);
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.container {
+  display: grid;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.error {
+  color: var(--error);
+}
+
+button,
+input,
+select,
+textarea {
+  padding: 10px 14px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+button {
+  color: white;
+  background: var(--primary);
+  border-color: var(--primary);
+  cursor: pointer;
+}
+
+.link {
+  padding: 0;
+  color: var(--primary);
+  background: none;
+  border: none;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.form label {
+  display: grid;
+  gap: 4px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 12px;
+  color: var(--text);
+  text-align: left;
+  background: white;
+  border-color: var(--border);
+}
+
+.card img,
+.no-photo,
+.modal img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.no-photo {
+  display: grid;
+  place-items: center;
+  background: var(--border);
+}
+
+.badge {
+  justify-self: start;
+  padding: 4px 10px;
+  font-size: 14px;
+  border-radius: 999px;
+}
+
+.AVAILABLE,
+.APPROVED {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.IN_PROCESS,
+.PENDING {
+  color: #854d0e;
+  background: #fef9c3;
+}
+
+.ADOPTED,
+.REJECTED {
+  color: #44403c;
+  background: #e7e5e4;
+}
+
+.modal {
+  width: min(480px, 90%);
+  margin: auto;
+  padding: 24px;
+  border: none;
+  border-radius: 12px;
+}
+
+.modal[open] {
+  display: grid;
+  gap: 12px;
+}
+
+.modal::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.item {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
