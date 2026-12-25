@@ -2,6 +2,8 @@
 
 Plataforma de adoção de pets. Abrigos cadastram seus animais e respondem aos pedidos; adotantes filtram a vitrine e solicitam a adoção.
 
+**Site:** https://petfinder-rosy.vercel.app
+
 ## Tecnologias
 
 - **Backend:** Node.js, Express, TypeScript, Prisma, PostgreSQL e JWT
