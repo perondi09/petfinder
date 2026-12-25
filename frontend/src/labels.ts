@@ -8,6 +8,12 @@ export const statusLabels = {
   ADOPTED: 'Adotado',
 };
 
+export const adoptionStatusLabels = {
+  PENDING: 'Pendente',
+  APPROVED: 'Aprovado',
+  REJECTED: 'Recusado',
+};
+
 export function formatAge(months: number) {
   if (months < 12) return months === 1 ? '1 mês' : `${months} meses`;
 

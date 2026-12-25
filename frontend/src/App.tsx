@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 import AuthPage from './AuthPage';
 import GalleryPage from './GalleryPage';
+import MyAdoptionsPage from './MyAdoptionsPage';
 import type { User } from './types';
 
-type Page = 'gallery' | 'auth';
+type Page = 'gallery' | 'auth' | 'adoptions';
 
 export default function App() {
   const [page, setPage] = useState<Page>('gallery');
@@ -39,6 +40,12 @@ export default function App() {
             Pets
           </button>
 
+          {user?.role === 'ADOPTER' && (
+            <button className="link" onClick={() => setPage('adoptions')}>
+              Meus pedidos
+            </button>
+          )}
+
           {user ? (
             <>
               <span>Olá, {user.name}</span>
@@ -54,7 +61,8 @@ export default function App() {
 
       <main className="container">
         {page === 'auth' && <AuthPage onLogin={handleLogin} />}
-        {page === 'gallery' && <GalleryPage />}
+        {page === 'gallery' && <GalleryPage user={user} />}
+        {page === 'adoptions' && <MyAdoptionsPage />}
       </main>
     </>
   );

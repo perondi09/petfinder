@@ -2,9 +2,13 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 import { formatAge, sizeLabels, speciesLabels, statusLabels } from './labels';
 import PetModal from './PetModal';
-import type { Pet } from './types';
+import type { Pet, User } from './types';
 
-export default function GalleryPage() {
+interface Props {
+  user: User | null;
+}
+
+export default function GalleryPage({ user }: Props) {
   const [pets, setPets] = useState<Pet[]>([]);
   const [selectedPet, setSelectedPet] = useState<Pet | null>(null);
   const [species, setSpecies] = useState('');
@@ -72,7 +76,7 @@ export default function GalleryPage() {
         ))}
       </div>
 
-      {selectedPet && <PetModal pet={selectedPet} onClose={() => setSelectedPet(null)} />}
+      {selectedPet && <PetModal pet={selectedPet} user={user} onClose={() => setSelectedPet(null)} />}
     </>
   );
 }

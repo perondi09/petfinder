@@ -22,3 +22,14 @@ export interface User {
   email: string;
   role: Role;
 }
+
+export type AdoptionStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+
+export interface Adoption {
+  id: number;
+  phone: string;
+  motivation: string;
+  status: AdoptionStatus;
+  pet: Pick<Pet, 'id' | 'name' | 'photoUrl' | 'status'>;
+  adopter: Pick<User, 'id' | 'name' | 'email'>;
+}
