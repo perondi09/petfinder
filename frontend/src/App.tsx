@@ -3,9 +3,10 @@ import { api } from './api';
 import AuthPage from './AuthPage';
 import GalleryPage from './GalleryPage';
 import MyAdoptionsPage from './MyAdoptionsPage';
+import ShelterPage from './ShelterPage';
 import type { User } from './types';
 
-type Page = 'gallery' | 'auth' | 'adoptions';
+type Page = 'gallery' | 'auth' | 'adoptions' | 'shelter';
 
 export default function App() {
   const [page, setPage] = useState<Page>('gallery');
@@ -46,6 +47,12 @@ export default function App() {
             </button>
           )}
 
+          {user?.role === 'SHELTER' && (
+            <button className="link" onClick={() => setPage('shelter')}>
+              Painel do abrigo
+            </button>
+          )}
+
           {user ? (
             <>
               <span>Olá, {user.name}</span>
@@ -63,6 +70,7 @@ export default function App() {
         {page === 'auth' && <AuthPage onLogin={handleLogin} />}
         {page === 'gallery' && <GalleryPage user={user} />}
         {page === 'adoptions' && <MyAdoptionsPage />}
+        {page === 'shelter' && user && <ShelterPage user={user} />}
       </main>
     </>
   );
