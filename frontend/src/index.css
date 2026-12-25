@@ -175,3 +175,10 @@ button {
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
