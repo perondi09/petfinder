@@ -1,13 +1,15 @@
 import { useEffect, useRef } from 'react';
+import AdoptionForm from './AdoptionForm';
 import { formatAge, sizeLabels, speciesLabels, statusLabels } from './labels';
-import type { Pet } from './types';
+import type { Pet, User } from './types';
 
 interface Props {
   pet: Pet;
+  user: User | null;
   onClose: () => void;
 }
 
-export default function PetModal({ pet, onClose }: Props) {
+export default function PetModal({ pet, user, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -26,6 +28,9 @@ export default function PetModal({ pet, onClose }: Props) {
       </p>
       <p>{pet.description}</p>
       <p>Abrigo: {pet.shelter.name}</p>
+
+      {pet.status === 'AVAILABLE' && user?.role === 'ADOPTER' && <AdoptionForm petId={pet.id} />}
+      {pet.status === 'AVAILABLE' && !user && <p>Entre como adotante para solicitar a adoção.</p>}
 
       <button className="link" onClick={onClose}>
         Fechar

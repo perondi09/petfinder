@@ -52,7 +52,8 @@ body {
 
 button,
 input,
-select {
+select,
+textarea {
   padding: 10px 14px;
   font: inherit;
   border: 1px solid var(--border);
@@ -131,17 +132,20 @@ button {
   border-radius: 999px;
 }
 
-.AVAILABLE {
+.AVAILABLE,
+.APPROVED {
   color: #166534;
   background: #dcfce7;
 }
 
-.IN_PROCESS {
+.IN_PROCESS,
+.PENDING {
   color: #854d0e;
   background: #fef9c3;
 }
 
-.ADOPTED {
+.ADOPTED,
+.REJECTED {
   color: #44403c;
   background: #e7e5e4;
 }
@@ -161,4 +165,13 @@ button {
 
 .modal::backdrop {
   background: rgb(0 0 0 / 50%);
+}
+
+.item {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
