@@ -3,6 +3,14 @@ import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
 import { AppError } from '../shared/errors/app-error.js';
 
+declare global {
+  namespace Express {
+    interface Request {
+      userId?: number;
+    }
+  }
+}
+
 export function ensureAuthenticated(req: Request, _res: Response, next: NextFunction) {
   const header = req.headers.authorization;
 
